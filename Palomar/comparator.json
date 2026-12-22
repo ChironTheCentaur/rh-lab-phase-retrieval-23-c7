@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Palomar.Challenge",
+  "solution_module": "Palomar.Solution",
+  "theorem_names": [
+    "PhaseRetrieval23C7Challenge.phase_retrieval_23_vectors_C7",
+    "PhaseRetrieval23C7Challenge.exists_phase_retrievable_frame_23_C7",
+    "PhaseRetrieval23C7Challenge.pure_state_ic_23_C7"
+  ],
+  "definition_names": [
+    "PhaseRetrieval23C7Challenge.hinner7",
+    "PhaseRetrieval23C7Challenge.phaseMeas7",
+    "PhaseRetrieval23C7Challenge.IsPhaseRetrievable7",
+    "PhaseRetrieval23C7Challenge.outer7",
+    "PhaseRetrieval23C7Challenge.IsPureStateIC7",
+    "PhaseRetrieval23C7Challenge.vand7",
+    "PhaseRetrieval23C7Challenge.pts23C7",
+    "PhaseRetrieval23C7Challenge.vec23C7"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

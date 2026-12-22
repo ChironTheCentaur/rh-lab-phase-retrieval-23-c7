@@ -1,0 +1,129 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Phase Retrieval and Pure-State Informational Completeness with 23 Vectors in C^7
+  description: 'Standalone Mathlib-only Lean 4 (v4.36.0) formalization proving that 23 explicit
+    Gaussian-integer conjugate-Vandermonde vectors in C^7 achieve complex phase retrieval and
+    pure-state informational completeness, establishing m_C(7) <= 23 = 4*7 - 5 < 24 = 4d - 4
+    below the generic 4d - 4 bound of Conca, Edidin, Hering, and Vinzant (2015). The construction
+    uses 13 real integer nodes {-6..6}, 9 rotated-ray nodes (1 + 2i) s for
+    s in {-6,-5,-4,-3,-2,-1,1,2,4}, and 1 purely imaginary node 2i. All 11 algebraic branches
+    (9 degree-1 cases, Subcase 4a, and complex-degree-42 Subcase 4b) are discharged by a
+    reusable pure-kernel rfl sparse-integer Buchberger/Nullstellensatz replay engine and a
+    42x42 interval-rounded skew-symmetric Lyapunov certificate under default heartbeat and
+    recursion-depth limits, with zero native_decide and strictly standard Lean axioms.'
+  authors:
+  - Skyler Niedzielski
+  license: Apache-2.0
+  responsible_maintainers:
+  - Skyler Niedzielski
+classification:
+  arxiv:
+  - math.FA
+  - quant-ph
+  - math.AG
+  msc2020:
+  - 42C15
+  - 81P15
+  - 13P10
+sources:
+- title: An algebraic characterization of injectivity in phase retrieval
+  authors:
+  - Aldo Conca
+  - Dan Edidin
+  - Milena Hering
+  - Cynthia Vinzant
+  type: paper
+  location: Applied and Computational Harmonic Analysis 38 (2015), no. 2, 346-356; doi:10.1016/j.acha.2014.06.005
+  relationship: background
+  author_endorsement: n/a
+  note: Proves that 4d - 4 generic vectors suffice for complex phase retrieval in C^d (giving 24
+    for d = 7). This formalization proves an explicit 23-vector construction in C^7 achieving
+    m_C(7) <= 23 = 4d - 5 < 4d - 4.
+- title: A small frame and a certificate of its injectivity
+  authors:
+  - Cynthia Vinzant
+  type: paper
+  location: Proc. SampTA 2015, pp. 197-200; arXiv:1502.04656
+  relationship: background
+  author_endorsement: n/a
+  note: Constructs an explicit 11-vector (4d - 5) phase-retrievable frame in C^4 certified by
+    exact algebraic elimination, motivating explicit sub-(4d - 4) constructions in higher dimensions
+    such as 23 vectors in C^7.
+- title: 'Saving phase: Injectivity and stability for phase retrieval'
+  authors:
+  - Afonso S. Bandeira
+  - Jameson Cahill
+  - Dustin G. Mixon
+  - Aaron A. Nelson
+  type: paper
+  location: Applied and Computational Harmonic Analysis 37 (2014), no. 1, 106-125; doi:10.1016/j.acha.2013.10.002
+  relationship: background
+  author_endorsement: n/a
+  note: Formulates the 4d - 4 complex phase retrieval conjecture and foundational injectivity
+    framework in C^d.
+completeness:
+  scope: complete
+  note: All three compared theorem proofs in Palomar/Solution.lean and all 12 source modules in
+    PhaseRetrieval23C7/* compile with zero sorry, zero native_decide, default maxHeartbeats
+    (200000), default maxRecDepth (512), and strictly standard Lean axioms (propext,
+    Classical.choice, Quot.sound). Palomar/Challenge.lean is the statement file containing three
+    deliberate sorry placeholders checked against Palomar/Solution.lean. The formalization proves
+    the constructive upper bound m_C(7) <= 23; lower bounds on m_C(7) are not formalized here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus
+    - Gemini
+    framework: Antigravity agentic Lean 4 workflow
+    tool_setup: Human-directed AI proof-engineering workflow using Lean 4.36.0, Mathlib v4.36.0,
+      offline exact-integer Grobner/Nullstellensatz and skew-symmetric Lyapunov certificate
+      synthesis, and pure-kernel rfl verification (zero native_decide).
+    cost:
+      wall_time: not tracked
+      spend_usd: subscription-based
+      hardware: cloud Linux VM
+    prompting_notes: Reduced phase retrieval for 23 conjugate-Vandermonde Gaussian-integer nodes
+      in C^7 via real-line polynomial identity, GCD factorization, mod-5 infinite order of
+      (1+2i)/(1-2i), and GL_2(R) normalizations to 11 algebraic branches, discharging 10 empty
+      branches by kernel-verified packed-Nat sparse integer Buchberger replay and Subcase 4b
+      (complex degree 42) by an 8-part kernel-verified Grobner basis replay plus a 42x42
+      interval-rounded skew-symmetric Lyapunov matrix certificate.
+  spend_usd: subscription-based
+  notes: Directed and maintained by Skyler Niedzielski using AI coding agents. All theorems and
+    algebraic certificates are verified directly by the Lean 4 kernel using strictly standard
+    axioms (zero native_decide, zero Lean.ofReduceBool, zero Lean.trustCompiler).
+fidelity:
+  divergences: None between Palomar.Challenge and Palomar.Solution; all definitions are elementary
+    Mathlib-only functions over Fin 7 -> Complex and Fin 23 -> Complex, identical in both modules.
+review:
+  status: self-assessed
+  reviewers:
+  - Skyler Niedzielski
+  notes: Verified from scratch under Lean 4.36.0 / Mathlib v4.36.0 with zero sorry in all
+    proof-bearing modules (Palomar/Solution.lean and PhaseRetrieval23C7/*), zero warnings, zero
+    native_decide, and all audited declarations strictly within {propext, Classical.choice, Quot.sound}.
+alignment:
+  namespace: PhaseRetrieval23C7Challenge
+  statements:
+  - source: Explicit 23-vector Gaussian-integer conjugate-Vandermonde phase-retrievable frame in C^7
+    lean: PhaseRetrieval23C7Challenge.phase_retrieval_23_vectors_C7
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to PhaseRetrieval23C7.PhaseRetrieval23C7.phase_retrieval_23_vectors_C7.
+  - source: Constructive upper bound m_C(7) <= 23 < 24 = 4*7 - 4 on complex phase retrieval in C^7
+    lean: PhaseRetrieval23C7Challenge.exists_phase_retrievable_frame_23_C7
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to PhaseRetrieval23C7.PhaseRetrieval23C7.exists_phase_retrievable_frame_23_C7.
+  - source: Pure-state informational completeness with 23 rank-one measurements in C^7
+    lean: PhaseRetrieval23C7Challenge.pure_state_ic_23_C7
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to PhaseRetrieval23C7.PhaseRetrieval23C7.pure_state_ic_23_C7.
+acknowledgements: Built on Lean 4 (v4.36.0) and Mathlib (v4.36.0).
+related_formalizations: []

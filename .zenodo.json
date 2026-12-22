@@ -1,0 +1,20 @@
+{
+  "title": "Phase Retrieval and Pure-State Informational Completeness with 23 Vectors in C^7 (Lean 4)",
+  "upload_type": "software",
+  "description": "Standalone Mathlib-only Lean 4 (v4.36.0) formalization proving that 23 explicit Gaussian-integer conjugate-Vandermonde vectors in C^7 achieve complex phase retrieval and pure-state informational completeness (m_C(7) <= 23 < 24 = 4d - 4), verified by pure-kernel rfl Buchberger/Nullstellensatz and skew-symmetric Lyapunov certificates under strictly standard Lean axioms.",
+  "creators": [
+    {
+      "name": "Niedzielski, Skyler"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "phase retrieval",
+    "pure-state quantum tomography",
+    "informational completeness",
+    "Grobner basis",
+    "formal verification"
+  ]
+}
